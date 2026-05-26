@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta · Barra de Cócteles | 40 Pies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pr:#6B0D0D; --am:#FF8C00; --al:#FFB347;
+      --d:#0C0C0C; --d2:#131313; --d3:#1C1C1C;
+      --t:#F0F0F0; --m:#888; --br:rgba(255,255,255,0.07);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--d);color:var(--t);font-family:'Inter',sans-serif}
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:var(--d2)}
+    ::-webkit-scrollbar-thumb{background:var(--pr);border-radius:2px}
+
+    /* HEADER */
+    .ch{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--br)}
+    .ch-back{display:flex;align-items:center;gap:8px;color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;min-width:130px}
+    .ch-back:hover{color:var(--am)}
+    .ch-back svg{width:16px;height:16px;flex-shrink:0}
+    .ch-title{display:flex;align-items:center;gap:12px;flex:1;justify-content:center}
+    .ch-logo{height:30px}
+    .ch-info{text-align:center}
+    .ch-local{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--t);display:block;line-height:1}
+    .ch-sub{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--m)}
+    .ch-right{min-width:130px}
+
+    /* LAYOUT */
+    .cl{display:flex;padding-top:62px;min-height:100vh}
+
+    /* SIDEBAR */
+    .cs{width:210px;flex-shrink:0;position:sticky;top:62px;align-self:flex-start;height:calc(100vh - 62px);overflow-y:auto;padding:28px 16px;background:var(--d2);border-right:1px solid var(--br)}
+    .cs-t{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-bottom:16px}
+    .cs-nav{list-style:none}
+    .cs-nav li{margin-bottom:3px}
+    .cs-nav a{display:block;padding:7px 10px;border-radius:5px;color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:all .2s;line-height:1.3}
+    .cs-nav a:hover{color:var(--am);background:rgba(255,140,0,.05)}
+    .cs-nav a.act{color:var(--am);background:rgba(255,140,0,.08)}
+    .cs-nav a.otros{font-size:10px;opacity:.7}
+    .cs-nav a.otros:hover{opacity:1}
+    .cs-sep{height:1px;background:var(--br);margin:14px 6px}
+
+    /* MAIN */
+    .cm{flex:1;padding:52px 56px;display:flex;flex-direction:column;align-items:center}
+
+    /* SECTION */
+    .sec{width:100%;max-width:760px;margin-bottom:68px;scroll-margin-top:80px}
+    .sec-t{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:2px;color:var(--t);line-height:1}
+    .sec-bar{height:2px;width:56px;margin:10px 0 28px;background:linear-gradient(90deg,var(--pr),var(--am));box-shadow:0 0 10px rgba(255,140,0,.2)}
+    .sec-note{font-size:13px;color:var(--m);font-style:italic;margin-bottom:24px;padding:10px 16px;background:rgba(255,140,0,.04);border-left:3px solid rgba(255,140,0,.35);border-radius:0 4px 4px 0}
+
+    /* SUBSECTION LABEL */
+    .sub-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--am);margin:28px 0 12px;opacity:.85}
+    .sub-label:first-child{margin-top:0}
+
+    /* ITEMS */
+    .items{display:flex;flex-direction:column;gap:10px}
+    .items.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .item{background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:15px 18px;transition:border-color .2s}
+    .item:hover{border-color:rgba(107,13,13,.35)}
+    .item.sim{display:flex;align-items:center;gap:10px;padding:11px 18px}
+    .i-dot{width:5px;height:5px;border-radius:50%;background:var(--pr);flex-shrink:0}
+    .i-n{font-size:15px;font-weight:500;color:var(--t)}
+    .item.sim .i-n{font-size:14px}
+    .i-d{font-size:13px;color:var(--m);margin-top:5px;line-height:1.6}
+    .i-tag{display:inline-block;margin-top:7px;padding:2px 8px;background:rgba(107,13,13,.25);border:1px solid rgba(107,13,13,.4);border-radius:3px;font-size:10px;font-family:'Oswald',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--al)}
+
+    /* FOOTER */
+    .cf{text-align:center;padding:40px;border-top:1px solid var(--br);margin-top:40px}
+    .cf a{color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+    .cf a:hover{color:var(--am)}
+
+    @media(max-width:768px){
+      .cs{display:none}
+      .cm{padding:28px 20px}
+      .items.g2{grid-template-columns:1fr}
+      .ch{padding:0 16px}
+      .ch-right{display:none}
+      .ch-back-lbl{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ch">
+    <a href="index.html#locales" class="ch-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="ch-back-lbl">Volver</span>
+    </a>
+    <div class="ch-title">
+      <img src="assets/logo40pies%20blanco.png" class="ch-logo" alt="40 Pies"
+           onerror="this.src='assets/logo40pies.png';this.style.filter='brightness(0) invert(1)'">
+      <div class="ch-info">
+        <span class="ch-local">Barra de Cócteles</span>
+        <span class="ch-sub">40 Pies · Cox, Alicante</span>
+      </div>
+    </div>
+    <div class="ch-right"></div>
+  </header>
+
+  <div class="cl">
+    <aside class="cs">
+      <p class="cs-t">Esta carta</p>
+      <ul class="cs-nav">
+        <li><a href="#cocteles">Cócteles</a></li>
+        <div class="cs-sep"></div>
+        <li><a href="#tintos">Vinos Tintos</a></li>
+        <li><a href="#blancos">Vinos Blancos</a></li>
+        <li><a href="#rosados">Vinos Rosados</a></li>
+        <li><a href="#espumosos">Cavas y Champagne</a></li>
+      </ul>
+      <div class="cs-sep"></div>
+      <p class="cs-t">Otros locales</p>
+      <ul class="cs-nav">
+        <li><a href="carta-pizzeria.html" class="otros">Pizzeria Di Patrick</a></li>
+        <li><a href="carta-srab.html" class="otros">Sra.B Lab</a></li>
+        <li><a href="carta-muelle.html" class="otros">Muelle 40</a></li>
+        <li><a href="carta-casavieja.html" class="otros">Casa Vieja</a></li>
+        <li><a href="carta-heladeria.html" class="otros">Heladería</a></li>
+      </ul>
+    </aside>
+
+    <main class="cm">
+
+      <!-- ── CÓCTELES ── -->
+      <section class="sec" id="cocteles">
+        <h2 class="sec-t">Cócteles</h2>
+        <div class="sec-bar"></div>
+
+        <p class="sub-label">Con alcohol</p>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Mojito Clásico</div>
+            <div class="i-d">Ron blanco, lima fresca machacada, hojas de menta, azúcar y un chorro de soda bien fría</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Mojito de Sabores</div>
+            <div class="i-d">El mojito clásico con el toque afrutado de mango, fresa o fruta de la pasión</div>
+            <div class="i-tag">Mango · Fresa · Fruta de la pasión</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Piña Colada</div>
+            <div class="i-d">Ron blanco, zumo de piña natural y crema de coco, batidos con hielo hasta obtener una textura cremosa y tropical</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Margarita</div>
+            <div class="i-d">Tequila blanco, triple seco y zumo de lima fresca, servido con sal en el borde de la copa</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Caipiroska Clásico</div>
+            <div class="i-d">Vodka, lima cortada y machacada en vaso con azúcar y hielo picado</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Caipiroska de Sabores</div>
+            <div class="i-d">Caipiroska con pulpa de fresa, mango o fruta de la pasión — fresco y vibrante</div>
+            <div class="i-tag">Fresa · Mango · Fruta de la pasión</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Daiquiri</div>
+            <div class="i-d">Ron blanco, lima fresca y sirope de azúcar batidos con hielo; disponible con fresa, mango o fruta de la pasión</div>
+            <div class="i-tag">Fresa · Mango · Fruta de la pasión</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Moscow Mule</div>
+            <div class="i-d">Vodka, cerveza de jengibre picante, zumo de lima y hielo — servido en copa de cobre</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Tequila Sunrise</div>
+            <div class="i-d">Tequila y zumo de naranja con granadina que se hunde formando el degradado del amanecer</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Banana Mamma</div>
+            <div class="i-d">Vodka, crema de plátano, zumo de naranja y un toque de granadina — dulce y afrutado</div>
+          </div>
+        </div>
+
+        <p class="sub-label">Sin alcohol</p>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Mojito Sin Alcohol</div>
+            <div class="i-d">Lima fresca, menta, azúcar y soda — todo el frescor del mojito clásico sin una gota de alcohol</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Piña Descolada</div>
+            <div class="i-d">Zumo de piña natural y crema de coco con hielo — la versión sin alcohol de la piña colada</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VINOS TINTOS ── -->
+      <section class="sec" id="tintos">
+        <h2 class="sec-t">Vinos Tintos</h2>
+        <div class="sec-bar"></div>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Campillo Crianza</div>
+            <div class="i-d">D.O.C. Rioja · Tempranillo 100%</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Campillo 87</div>
+            <div class="i-d">D.O.C. Rioja · Tempranillo</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Lambuena Roble</div>
+            <div class="i-d">D.O. Ribera del Duero</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Lambuena Crianza</div>
+            <div class="i-d">D.O. Ribera del Duero</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Juan Gil Plata</div>
+            <div class="i-d">D.O.P. Jumilla · Monastrell 100%</div>
+          </div>
+          <div class="item">
+            <div class="i-n">All Black</div>
+            <div class="i-d">Roble 100%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VINOS BLANCOS ── -->
+      <section class="sec" id="blancos">
+        <h2 class="sec-t">Vinos Blancos</h2>
+        <div class="sec-bar"></div>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Campillo Blanco</div>
+            <div class="i-d">D.O.C. Rioja · Macabeo</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Campillo Blanco Selección</div>
+            <div class="i-d">D.O.C. Rioja</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Faustino Art Collection</div>
+            <div class="i-d">D.O. Rueda · Chardonnay</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VINOS ROSADOS ── -->
+      <section class="sec" id="rosados">
+        <h2 class="sec-t">Vinos Rosados</h2>
+        <div class="sec-bar"></div>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Campillo Rosado</div>
+            <div class="i-d">D.O.C. Rioja</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CAVAS Y CHAMPAGNE ── -->
+      <section class="sec" id="espumosos">
+        <h2 class="sec-t">Cavas & Champagne</h2>
+        <div class="sec-bar"></div>
+
+        <p class="sub-label">Cava</p>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Allur Brut</div>
+            <div class="i-d">D.O. Cava · Macabeo, Xarel·lo, Parellada</div>
+          </div>
+        </div>
+
+        <p class="sub-label">Champagne</p>
+        <div class="items">
+          <div class="item">
+            <div class="i-n">Laurent-Perrier La Cuvée</div>
+            <div class="i-d">D.O.C. Champagne · Chardonnay, Pinot Noir, Pinot Meunier</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Laurent-Perrier Rosé</div>
+            <div class="i-d">D.O.C. Champagne · Chardonnay, Pinot Noir</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Louis Perdrier Excellence Brut</div>
+            <div class="i-d">Chardonnay</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Louis Perdrier Excellence Rosé</div>
+            <div class="i-d">Pinot Noir, Chardonnay</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Magnum Louis Perdrier Excellence Brut</div>
+            <div class="i-d">Chardonnay · Formato Magnum 1,5L</div>
+          </div>
+          <div class="item">
+            <div class="i-n">Magnum Louis Perdrier Excellence Rosé</div>
+            <div class="i-d">Pinot Noir, Chardonnay · Formato Magnum 1,5L</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="cf">
+    <a href="index.html#locales">← Volver a 40 Pies</a>
+  </footer>
+
+  <script>
+    const secs = document.querySelectorAll('.sec');
+    const links = document.querySelectorAll('.cs-nav a:not(.otros)');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-15% 0% -65% 0%' });
+    secs.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>

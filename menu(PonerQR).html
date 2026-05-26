@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Carta Digital · 40 Pies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pr:#6B0D0D; --am:#FF8C00; --al:#FFB347;
+      --d:#0C0C0C; --d2:#131313; --d3:#1C1C1C;
+      --t:#F0F0F0; --m:#888; --br:rgba(255,255,255,0.07);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--d);color:var(--t);font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+
+    /* HEADER */
+    .hd{
+      position:sticky;top:0;z-index:10;
+      padding:18px 20px 14px;
+      background:rgba(10,10,10,0.97);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--br);
+      text-align:center;
+    }
+    .hd-logo{height:32px;margin-bottom:6px}
+    .hd-sub{
+      font-family:'Oswald',sans-serif;font-size:10px;
+      letter-spacing:3px;text-transform:uppercase;color:var(--m);
+    }
+
+    /* INTRO */
+    .intro{
+      padding:28px 20px 20px;
+      text-align:center;
+    }
+    .intro-title{
+      font-family:'Bebas Neue',sans-serif;font-size:36px;
+      letter-spacing:2px;color:var(--t);line-height:1;margin-bottom:8px;
+    }
+    .intro-sub{
+      font-size:13px;color:var(--m);line-height:1.6;
+    }
+
+    /* GRID DE LOCALES */
+    .locales{
+      padding:0 16px 32px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+
+    /* CARTA CARD */
+    .card{
+      position:relative;
+      border-radius:14px;overflow:hidden;
+      border:1px solid var(--br);
+      text-decoration:none;
+      display:block;
+      transition:border-color .2s,transform .15s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .card:active{transform:scale(0.98);}
+    .card:hover{border-color:rgba(255,140,0,.3);}
+
+    /* imagen de fondo */
+    .card-img{
+      width:100%;height:160px;
+      object-fit:cover;display:block;
+    }
+
+    /* gradiente sobre la imagen */
+    .card-grad{
+      position:absolute;top:0;left:0;right:0;
+      height:160px;
+      background:linear-gradient(180deg,
+        rgba(12,12,12,0.1) 0%,
+        rgba(12,12,12,0.6) 60%,
+        rgba(12,12,12,0.92) 100%);
+    }
+
+    /* texto sobre la imagen */
+    .card-over{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:14px 18px 16px;
+      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    }
+    .card-name{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:26px;letter-spacing:2px;color:var(--t);line-height:1;
+    }
+    .card-desc{
+      font-size:12px;color:rgba(240,240,240,.65);
+      margin-top:3px;line-height:1.4;
+    }
+    .card-arrow{
+      width:36px;height:36px;flex-shrink:0;
+      background:rgba(255,140,0,.15);
+      border:1px solid rgba(255,140,0,.3);
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      color:var(--am);
+    }
+    .card-arrow svg{width:16px;height:16px;}
+
+    /* fallback sin imagen */
+    .card-ph{
+      width:100%;height:160px;display:flex;
+      align-items:center;justify-content:center;
+      font-size:48px;
+    }
+
+    /* FOOTER */
+    .ft{
+      text-align:center;padding:20px 20px 36px;
+      border-top:1px solid var(--br);
+    }
+    .ft p{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--m);}
+    .ft-bar{
+      height:2px;width:48px;margin:10px auto 12px;
+      background:linear-gradient(90deg,var(--pr),var(--am));
+      box-shadow:0 0 8px rgba(255,140,0,.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hd">
+    <img src="assets/logo40pies%20blanco.png" class="hd-logo" alt="40 Pies"
+         onerror="this.src='assets/logo40pies.png';this.style.filter='brightness(0) invert(1)'">
+    <div class="hd-sub">Carta Digital · Cox, Alicante</div>
+  </header>
+
+  <div class="intro">
+    <div class="intro-title">¿Qué te apetece?</div>
+    <p class="intro-sub">Toca el local para ver su carta completa</p>
+  </div>
+
+  <div class="locales">
+
+    <!-- PIZZERIA DI PATRICK -->
+    <a href="carta-pizzeria.html" class="card">
+      <img class="card-img" src="assets/pizzeriadipatrick.jpeg" alt="Pizzeria Di Patrick"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#1f0800,#3d1200);">🍕</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Pizzeria Di Patrick</div>
+          <div class="card-desc">Pizzas artesanales · Masa fina y crujiente</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- SRA.B LAB -->
+    <a href="carta-srab.html" class="card">
+      <img class="card-img" src="assets/srablab.jpeg" alt="Sra.B Lab"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#1a0f00,#362000);">🍔</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Sra.B Lab</div>
+          <div class="card-desc">Hamburguesas premium · Salsas caseras</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- MUELLE 40 -->
+    <a href="carta-muelle.html" class="card">
+      <img class="card-img" src="assets/muelle40.jpeg" alt="Muelle 40"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#0f0a00,#2a1e00);">🍽️</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Muelle 40</div>
+          <div class="card-desc">Tapas · Poke · Brioches · Bocatas</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- CASA VIEJA -->
+    <a href="carta-casavieja.html" class="card">
+      <img class="card-img" src="assets/lacasavieja.jpeg" alt="Casa Vieja"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#00100a,#001e14);">🫖</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Casa Vieja</div>
+          <div class="card-desc">Tés · Batidos · Smoothies · Gofres</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- HELADERÍA -->
+    <a href="carta-heladeria.html" class="card">
+      <img class="card-img" src="assets/heladeria.jpeg" alt="Heladería"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#150010,#2a0025);">🍦</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Heladería</div>
+          <div class="card-desc">Helados · Tartas Julita · Mochis · Polos</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- BARRA DE CÓCTELES -->
+    <a href="carta-barra.html" class="card">
+      <img class="card-img" src="assets/WhatsApp%20Image%202026-05-12%20at%2016.31.40.jpeg" alt="Barra de Cócteles"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none;background:linear-gradient(135deg,#000e1a,#001530);">🍹</div>
+      <div class="card-grad"></div>
+      <div class="card-over">
+        <div>
+          <div class="card-name">Barra de Cócteles</div>
+          <div class="card-desc">Cócteles · Vinos · Cavas · Champagne</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer class="ft">
+    <div class="ft-bar"></div>
+    <p>40 Pies · Cox, Alicante</p>
+  </footer>
+
+</body>
+</html>
