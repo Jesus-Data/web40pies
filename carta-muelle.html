@@ -4,71 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Carta · Muelle 40 | 40 Pies</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --pr:#6B0D0D; --am:#FF8C00; --al:#FFB347;
-      --d:#0C0C0C; --d2:#131313; --d3:#1C1C1C;
-      --t:#F0F0F0; --m:#888; --br:rgba(255,255,255,0.07);
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--d);color:var(--t);font-family:'Inter',sans-serif}
-    ::-webkit-scrollbar{width:4px}
-    ::-webkit-scrollbar-track{background:var(--d2)}
-    ::-webkit-scrollbar-thumb{background:var(--pr);border-radius:2px}
-    .ch{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--br)}
-    .ch-back{display:flex;align-items:center;gap:8px;color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;min-width:130px}
-    .ch-back:hover{color:var(--am)}
-    .ch-back svg{width:16px;height:16px;flex-shrink:0}
-    .ch-title{display:flex;align-items:center;gap:12px;flex:1;justify-content:center}
-    .ch-logo{height:30px}
-    .ch-info{text-align:center}
-    .ch-local{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--t);display:block;line-height:1}
-    .ch-sub{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--m)}
-    .ch-right{min-width:130px}
-    .cl{display:flex;padding-top:62px;min-height:100vh}
-    .cs{width:200px;flex-shrink:0;position:sticky;top:62px;align-self:flex-start;height:calc(100vh - 62px);overflow-y:auto;padding:24px 14px;background:var(--d2);border-right:1px solid var(--br)}
-    .cs-t{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-bottom:12px}
-    .cs-nav{list-style:none}
-    .cs-nav li{margin-bottom:2px}
-    .cs-nav a{display:block;padding:7px 10px;border-radius:5px;color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:all .2s;line-height:1.3}
-    .cs-nav a:hover{color:var(--am);background:rgba(255,140,0,.05)}
-    .cs-nav a.act{color:var(--am);background:rgba(255,140,0,.08)}
-    .cs-nav a.otros{font-size:10px;opacity:.7}
-    .cs-nav a.otros:hover{opacity:1}
-    .cs-sep{height:1px;background:var(--br);margin:14px 6px}
-    .cm{flex:1;padding:52px 56px;display:flex;flex-direction:column;align-items:center}
-    .sec{width:100%;max-width:760px;margin-bottom:68px;scroll-margin-top:80px}
-    .sec-t{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:2px;color:var(--t);line-height:1}
-    .sec-bar{height:2px;width:56px;margin:10px 0 28px;background:linear-gradient(90deg,var(--pr),var(--am));box-shadow:0 0 10px rgba(255,140,0,.2)}
-    .sec-note{font-size:13px;color:var(--m);font-style:italic;margin-bottom:24px;padding:10px 16px;background:rgba(255,140,0,.04);border-left:3px solid rgba(255,140,0,.35);border-radius:0 4px 4px 0}
-    .sub-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--am);margin:24px 0 10px;opacity:.85}
-    .sub-label:first-child{margin-top:0}
-    .items{display:flex;flex-direction:column;gap:10px}
-    .items.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .item{background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:15px 18px;transition:border-color .2s}
-    .item:hover{border-color:rgba(107,13,13,.35)}
-    .item.sim{display:flex;align-items:center;gap:10px;padding:11px 18px}
-    .i-dot{width:5px;height:5px;border-radius:50%;background:var(--pr);flex-shrink:0}
-    .i-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-    .i-n{font-size:15px;font-weight:500;color:var(--t)}
-    .item.sim .i-n{font-size:14px}
-    .i-p{font-family:'Oswald',sans-serif;font-size:15px;color:var(--am);white-space:nowrap;flex-shrink:0}
-    .i-p-sm{font-family:'Oswald',sans-serif;font-size:12px;color:var(--al);white-space:nowrap}
-    .i-d{font-size:13px;color:var(--m);margin-top:5px;line-height:1.6}
-    .cf{text-align:center;padding:40px;border-top:1px solid var(--br);margin-top:40px}
-    .cf a{color:var(--m);text-decoration:none;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
-    .cf a:hover{color:var(--am)}
-    @media(max-width:768px){.cs{display:none}.cm{padding:28px 20px}.items.g2{grid-template-columns:1fr}.ch{padding:0 16px}.ch-right{display:none}.ch-back-lbl{display:none}}
-  </style>
+  <link rel="stylesheet" href="assets/css/carta-base.css">
 </head>
 <body>
+
   <header class="ch">
-    <a href="index.html#locales" class="ch-back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    <a href="index.html#locales" class="ch-back" aria-label="Volver a todos los locales">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       <span class="ch-back-lbl">Volver</span>
     </a>
     <div class="ch-title">
@@ -79,11 +26,23 @@
         <span class="ch-sub">40 Pies · Cox, Alicante</span>
       </div>
     </div>
-    <div class="ch-right"></div>
+    <div class="ch-right"><div data-lang-switch></div></div>
   </header>
 
+  <nav class="mob-carta-nav" aria-label="Secciones de la carta">
+    <a href="#empezar"       class="mob-carta-pill">Para Empezar</a>
+    <a href="#compartir"     class="mob-carta-pill">Para Compartir</a>
+    <a href="#patatas"       class="mob-carta-pill">Patatas</a>
+    <a href="#ensaladas"     class="mob-carta-pill">Ensaladas</a>
+    <a href="#imprescindibles" class="mob-carta-pill">Imprescindibles</a>
+    <a href="#poke"          class="mob-carta-pill">Poke Bowls</a>
+    <a href="#brioche"       class="mob-carta-pill">Brioche</a>
+    <a href="#sandwiches"    class="mob-carta-pill">Sándwiches</a>
+    <a href="#bocadillos"    class="mob-carta-pill">Bocadillos</a>
+  </nav>
+
   <div class="cl">
-    <aside class="cs">
+    <aside class="cs" aria-label="Navegación de la carta">
       <p class="cs-t">Esta carta</p>
       <ul class="cs-nav">
         <li><a href="#empezar">Para Empezar</a></li>
@@ -96,7 +55,7 @@
         <li><a href="#sandwiches">Sándwiches</a></li>
         <li><a href="#bocadillos">Bocadillos</a></li>
       </ul>
-      <div class="cs-sep"></div>
+      <div class="cs-sep" role="separator"></div>
       <p class="cs-t">Otros locales</p>
       <ul class="cs-nav">
         <li><a href="carta-pizzeria.html" class="otros">Pizzeria Di Patrick</a></li>
@@ -109,58 +68,52 @@
 
     <main class="cm">
 
-      <!-- PARA EMPEZAR -->
       <section class="sec" id="empezar">
         <h2 class="sec-t">Para Empezar</h2>
         <div class="sec-bar"></div>
 
-        <p class="sub-label">Ensaladillas</p>
+        <p class="sub-label">Ensaladillas · 3,50 €</p>
         <div class="items">
-          <div class="item">
-            <div class="i-row"><span class="i-n">Ensaladilla rusa</span><span class="i-p">3,70 €</span></div>
-          </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Ensaladilla de bocas y langostinos</span><span class="i-p">3,70 €</span></div>
-          </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Ensaladilla de brócoli</span><span class="i-p">3,70 €</span></div>
-          </div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Ensaladilla rusa</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Ensaladilla de bocas y langostinos</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Ensaladilla de brócoli</span></div>
           <div class="item">
             <div class="i-row"><span class="i-n">Variado de ensaladillas</span><span class="i-p">10,00 €</span></div>
           </div>
           <div class="item">
-            <div class="i-row"><span class="i-n">Raiquilla especial</span></div>
-            <div class="i-d">Ensaladilla, biqueirón y/o anchoa</div>
+            <div class="i-row"><span class="i-n">Rosquilla especial</span><span class="i-p">2,50 €</span></div>
+            <div class="i-d">Ensaladilla, boquerón y/o anchoa</div>
           </div>
         </div>
 
-        <p class="sub-label">Croquetas caseras · 1,80 €/ud</p>
+        <p class="sub-label">Croquetas caseras · 1,60 €/ud</p>
         <div class="items">
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Jamón serrano</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Sepia y gambas</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Kimchi</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Queso manchego y cebolla caramelizada</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Jamón serrano</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Sepia y gamba</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Kimchi</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Queso manchego y cebolla caramelizada</span></div>
         </div>
       </section>
 
-      <!-- PARA COMPARTIR -->
       <section class="sec" id="compartir">
         <h2 class="sec-t">Para Compartir</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
-            <div class="i-row"><span class="i-n">Calamares a la plancha andaluza</span><span class="i-p">14,00 €</span></div>
+            <div class="i-row"><span class="i-n">Calamar nacional a la plancha o andaluza</span><span class="i-p">14,00 €</span></div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Sepia a la plancha</span><span class="i-p">13,00 €</span></div>
           </div>
           <div class="item">
-            <div class="i-row"><span class="i-n">Fingers de queso · 4 unid</span><span class="i-p">5,00 €</span></div>
+            <div class="i-row"><span class="i-n">Fingers de queso · 6 unid</span><span class="i-p">4,00 €</span></div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Pan con tomate y ajo</span><span class="i-p">4,00 €</span></div>
           </div>
         </div>
       </section>
 
-      <!-- PATATAS -->
       <section class="sec" id="patatas">
         <h2 class="sec-t">Patatas</h2>
         <div class="sec-bar"></div>
@@ -170,129 +123,159 @@
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Cheese and Bacon</span></div>
-            <div class="i-d">Pequeñas <span class="i-p-sm">5,50 €</span> · Grandes <span class="i-p-sm">10,00 €</span></div>
+            <div class="i-d"><span class="i18n-t">Pequeñas</span> <span class="i-p-sm">5,50 €</span> · <span class="i18n-t">Grandes</span> <span class="i-p-sm">10,00 €</span></div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Pulled Pork BBQ and Cheese</span></div>
-            <div class="i-d">Pequeñas <span class="i-p-sm">5,50 €</span> · Grandes <span class="i-p-sm">10,50 €</span></div>
+            <div class="i-d"><span class="i18n-t">Pequeñas</span> <span class="i-p-sm">5,50 €</span> · <span class="i18n-t">Grandes</span> <span class="i-p-sm">10,50 €</span></div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Rancheras Crunchy</span></div>
-            <div class="i-d">Pequeñas <span class="i-p-sm">5,50 €</span> · Grandes <span class="i-p-sm">10,50 €</span></div>
+            <div class="i-d"><span class="i18n-t">Pequeñas</span> <span class="i-p-sm">5,50 €</span> · <span class="i18n-t">Grandes</span> <span class="i-p-sm">10,50 €</span></div>
           </div>
         </div>
       </section>
 
-      <!-- ENSALADAS -->
       <section class="sec" id="ensaladas">
         <h2 class="sec-t">Ensaladas de la Casa</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
-            <div class="i-row"><span class="i-n">César Classic</span><span class="i-p">9,50 €</span></div>
-            <div class="i-d">Lechuga, pollo a la plancha, bacon, salsa César, reducción de mézclum y rebollo crujiente</div>
+            <div class="i-row"><span class="i-n">César Crujiente</span><span class="i-p">9,00 €</span></div>
+            <div class="i-d">Lechuga, pollo a la plancha, bacon, salsa césar, reducción de módena y cebolla crujiente</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Especial Muelle 40</span><span class="i-p">9,50 €</span></div>
-            <div class="i-d">Lechuga, manzana, pasas, nuez, atún, frutos secos, queso, pimiento de piquillo, salsa aguacate</div>
+            <div class="i-d">Lechuga, atún, tomate RAF, cebolla tierna, olivas, pimiento de piquillo, huevo y zanahoria</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Salmón & Manzana</span><span class="i-p">9,50 €</span></div>
-            <div class="i-d">Lechuga, salmón, manzana, aguacate, pepino, pimiento de piquillo, yogur y salsa de miel</div>
+            <div class="i-d">Lechuga, tomate cherry, frutos secos, queso de cabra, manzana, salmón y aguacate, aliñada con miel y mostaza</div>
           </div>
         </div>
       </section>
 
-      <!-- IMPRESCINDIBLES -->
       <section class="sec" id="imprescindibles">
         <h2 class="sec-t">Nuestros Imprescindibles</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
             <div class="i-row"><span class="i-n">Huevos rotos</span><span class="i-p">11,00 €</span></div>
-            <div class="i-d">Patatas panadera finas con verdura, pluma ibérica y huevo frito</div>
+            <div class="i-d">Patatas panaderas fritas con verduras, pluma ibérica y huevo frito</div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Entrecot de ternera lomo bajo</span><span class="i-p">16,50 €</span></div>
+            <div class="i-d">Acompañado de guarnición</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Solomillo de cerdo en salsa champiñón</span><span class="i-p">11,00 €</span></div>
             <div class="i-d">Acompañado de guarnición</div>
           </div>
           <div class="item">
-            <div class="i-row"><span class="i-n">Salmón a la plancha</span><span class="i-p">14,00 €</span></div>
+            <div class="i-row"><span class="i-n">Salmón a la plancha</span><span class="i-p">13,00 €</span></div>
             <div class="i-d">Acompañado de guarnición</div>
           </div>
           <div class="item">
-            <div class="i-row"><span class="i-n">Bajo combinado</span><span class="i-p">7,50 €</span></div>
-            <div class="i-d">De perú, lomo y albóndiga</div>
+            <div class="i-row"><span class="i-n">Plato combinado</span><span class="i-p">7,50 €</span></div>
+            <div class="i-d">De pechuga, lomo o embutido</div>
           </div>
         </div>
       </section>
 
-      <!-- POKE BOWLS -->
       <section class="sec" id="poke">
         <h2 class="sec-t">Fresh Poke Bowls</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
-            <div class="i-row"><span class="i-n">Salmón M80</span><span class="i-p">10,40 €</span></div>
-            <div class="i-d">Arroz y quinoa, wakabé, albaricoque, aguacate, mango, maíz, zanahoria, salsa aguacate, queso fresco, edamame</div>
+            <div class="i-row"><span class="i-n">Salmón M40</span><span class="i-p">10,40 €</span></div>
+            <div class="i-d">Arroz o quinoa, salmón ahumado, aguacate, mango, maíz, zanahoria, salsa agridulce, queso crema y soja</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Chicken Crunch</span><span class="i-p">10,00 €</span></div>
-            <div class="i-d">Arroz y quinoa, pollo crujiente, mango, cebolla crujiente, queso, pepino, anacardos, salsa agridulce</div>
+            <div class="i-d">Arroz o quinoa, pollo crujiente, aguacate, mango, cebolla crujiente, queso fresco, tomate cherry, salsa agridulce, queso crema y soja</div>
           </div>
         </div>
+        <p class="sec-note">La proteína animal puede ser sustituida por proteína vegetal</p>
       </section>
 
-      <!-- BRIOCHE GOURMET -->
       <section class="sec" id="brioche">
         <h2 class="sec-t">Brioche Gourmet Relleno</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
             <div class="i-row"><span class="i-n">Chicken Brioche</span><span class="i-p">9,00 €</span></div>
-            <div class="i-d">Pollo crujiente, lechuga, pepino, mayonesa, cheddar, cebolla caramelizada, salsa ahumada de bacon</div>
+            <div class="i-d">Lechuga, tomate, bacon y pechuga empanada con salsa ahumada de bacon</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Pulled Brioche</span><span class="i-p">9,50 €</span></div>
-            <div class="i-d">Pulled pork, lechuga, pepinos, cheddar, cebolla caramelizada, salsa BBQ</div>
+            <div class="i-d">Carne desmechada, cheddar, cebolla crujiente, salsa BBQ</div>
           </div>
         </div>
+        <p class="sec-note">La proteína animal puede ser sustituida por proteína vegetal</p>
       </section>
 
-      <!-- SÁNDWICHES -->
       <section class="sec" id="sandwiches">
         <h2 class="sec-t">Sándwiches</h2>
         <div class="sec-bar"></div>
         <div class="items">
           <div class="item">
             <div class="i-row"><span class="i-n">Vegetal</span><span class="i-p">6,00 €</span></div>
-            <div class="i-d">Lechuga, tomate, salmón a la plancha y mayonesa</div>
+            <div class="i-d">Lechuga, tomate, zanahoria, atún, huevo a la plancha y mayonesa</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Dulce Salado</span><span class="i-p">6,00 €</span></div>
-            <div class="i-d">Lechuga, tomate, cebolla caramelizada, miel mostaza y mermelada de fresa</div>
+            <div class="i-d">Lechuga, huevo a la plancha, queso, cebolla caramelizada, miel mostaza y mermelada de fresa</div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Salmón</span><span class="i-p">6,00 €</span></div>
+            <div class="i-d">Lechuga, tomate, salmón y salsa césar</div>
           </div>
           <div class="item">
             <div class="i-row"><span class="i-n">Verde Cremoso</span><span class="i-p">6,00 €</span></div>
-            <div class="i-d">Lechuga, tomate, pepino, aguacate, salsa de yogur</div>
+            <div class="i-d">Lechuga, tomate, pechuga a la plancha, aguacate y mayonesa</div>
           </div>
         </div>
       </section>
 
-      <!-- BOCADILLOS -->
       <section class="sec" id="bocadillos">
         <h2 class="sec-t">Bocadillos Especiales</h2>
         <div class="sec-bar"></div>
+        <p class="sub-label">Precio único · 6,50 € (salvo indicado)</p>
         <div class="items">
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">El favorito — lechuga, pepinillos, bacon, cebolla crujiente, salsa César y mollete</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Pechuga a la plancha, verduras salteadas y salsa César</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Americano — lechuga, milanesa, zanahoria rallada, coles y buen queso, huevo y tomate</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Lomo adobado — lechuga, tomate, queso, orégano y tomate a la plancha</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Pluma ibérica con queso de cabra y cebolla caramelizada</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Atún, anchoa y mayonesa</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Pepito de ternera lomo bajo con mantequilla</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Bacon & huevo</span></div>
-          <div class="item sim"><div class="i-dot"></div><span class="i-n">Bocadillo al gusto — consultar</span></div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">El favorito</span></div>
+            <div class="i-d">Lechuga, pechuga, bacon, cebolla crujiente, salsas especiales</div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Pollo crujiente</span></div>
+            <div class="i-d">Lechuga, tomate, pollo crujiente y mayonesa</div>
+          </div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Lomito Classic</span></div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Americano</span><span class="i-p">7,50 €</span></div>
+            <div class="i-d">Lechuga, tomate, cebolla, medallón de cerdo a la plancha, bacon, huevo y queso</div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Lomo adobado</span></div>
+            <div class="i-d">Lomo adobado a la plancha, bacon, queso, orégano y tomate a la plancha</div>
+          </div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Lomo fresco con cebolla caramelizada y queso de cabra</span></div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Especial 40 Pies</span></div>
+            <div class="i-d">Morcilla, queso de cabra y cebolla caramelizada</div>
+          </div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Pluma ibérica con queso de cabra y cebolla caramelizada</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Atún, anchoa y mayonesa</span></div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Vegetal</span></div>
+            <div class="i-d">Lechuga, tomate, zanahoria, huevo, atún y mayonesa</div>
+          </div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Pepito de ternera lomo bajo con mantequilla</span></div>
+          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Bacon & huevo</span></div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Bocadillo al gusto</span></div>
+            <div class="i-d">Consúltanos</div>
+          </div>
         </div>
       </section>
 
@@ -303,16 +286,13 @@
     <a href="index.html#locales">← Volver a 40 Pies</a>
   </footer>
 
-  <script>
-    const secs = document.querySelectorAll('.sec');
-    const links = document.querySelectorAll('.cs-nav a:not(.otros)');
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting)
-          links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
-      });
-    }, { rootMargin: '-15% 0% -65% 0%' });
-    secs.forEach(s => obs.observe(s));
-  </script>
+  <script src="assets/js/i18n/en.js"></script>
+  <script src="assets/js/i18n/fr.js"></script>
+  <script src="assets/js/i18n/de.js"></script>
+  <script src="assets/js/i18n/nl.js"></script>
+  <script src="assets/js/i18n/ru.js"></script>
+  <script src="assets/js/i18n/pt.js"></script>
+  <script src="assets/js/i18n-core.js"></script>
+  <script src="assets/js/carta-nav.js"></script>
 </body>
 </html>
