@@ -1,6 +1,7 @@
 /* i18n-core.js — selector de idioma y motor de traducción para todo el sitio 40 Pies
    Diccionarios por idioma: assets/js/i18n/{lang}.js → window.I18N_DICTS[lang] = { "Texto ES": "Texto traducido", ... }
-   El español nunca se traduce: es el texto original del HTML, usado también como clave de búsqueda. */
+   El español nunca se traduce: es el texto original del HTML, usado también como clave de búsqueda.
+   Los elementos con data-ctr los traduce js/cookies.js y aquí se ignoran. */
 (function () {
   'use strict';
 
@@ -54,7 +55,7 @@
     if (snapshotted) return;
     snapshotted = true;
     document.querySelectorAll(SELECTOR).forEach(function (el) {
-      if (el.children.length === 0) {
+      if (el.children.length === 0 && !el.closest('[data-ctr]')) {
         var t = el.textContent.trim();
         if (t && !/^[\d\s.,€%+·-]*$/.test(t)) originalNodes.push({ el: el, text: t });
       }
@@ -68,11 +69,17 @@
     return (window.I18N_DICTS && window.I18N_DICTS[lang]) || {};
   }
 
+  function lookup(d, key) {
+    if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+    var k = key.replace(/\s+/g, ' ');            /* &nbsp; y saltos de línea cuentan como un espacio */
+    return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null;
+  }
+
   function translate(text, lang) {
     if (!text) return text;
     if (lang === 'es') return text;
-    var d = dictFor(lang);
-    return Object.prototype.hasOwnProperty.call(d, text) ? d[text] : text;
+    var r = lookup(dictFor(lang), text);
+    return r === null ? text : r;
   }
 
   function apply(lang) {
@@ -89,12 +96,22 @@
     document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: lang } }));
   }
 
+  function isLang(code) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return true;
+    return false;
+  }
+
+  /* El almacenamiento puede estar bloqueado (modo privado, cookies desactivadas):
+     entonces la web sigue funcionando en español sin romperse. */
   function getLang() {
-    return localStorage.getItem(STORE_KEY) || 'es';
+    var l = null;
+    try { l = localStorage.getItem(STORE_KEY); } catch (e) {}
+    return isLang(l) ? l : 'es';
   }
 
   function setLang(lang) {
-    localStorage.setItem(STORE_KEY, lang);
+    if (!isLang(lang)) return;
+    try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
     apply(lang);
   }
 
