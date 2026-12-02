@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carta · Pizzeria Di Patrick | 40 Pies</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0C0C0C">
+  <title>Carta · Pizza Punto | 40 Pies</title>
+  <meta name="description" content="Carta de Pizza Punto en 40 Pies (Cox, Alicante): pizzas, porciones variadas y extras.">
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/carta-base.css">
+  <link rel="stylesheet" href="assets/css/comun.css">
+  <script src="assets/js/cookies.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -19,10 +26,9 @@
       <span class="ch-back-lbl">Volver</span>
     </a>
     <div class="ch-title">
-      <img src="assets/logo40pies%20blanco.png" class="ch-logo" alt="40 Pies"
-           onerror="this.src='assets/logo40pies.png';this.style.filter='brightness(0) invert(1)'">
+      <img src="assets/logo40pies%20blanco.png" class="ch-logo" alt="40 Pies" data-fallback-src="assets/logo40pies.png">
       <div class="ch-info">
-        <span class="ch-local">Pizzeria Di Patrick</span>
+        <span class="ch-local">Pizza Punto</span>
         <span class="ch-sub">40 Pies · Cox, Alicante</span>
       </div>
     </div>
@@ -30,16 +36,18 @@
   </header>
 
   <nav class="mob-carta-nav" aria-label="Secciones de la carta">
-    <a href="#picar" class="mob-carta-pill">Para Picar</a>
-    <a href="#pizzas" class="mob-carta-pill">Pizzas</a>
+    <a href="#pizzas"    class="mob-carta-pill">Pizzas</a>
+    <a href="#porciones" class="mob-carta-pill">Porciones</a>
+    <a href="#extras"    class="mob-carta-pill">Extras</a>
   </nav>
 
   <div class="cl">
     <aside class="cs" aria-label="Navegación de la carta">
       <p class="cs-t">Esta carta</p>
       <ul class="cs-nav">
-        <li><a href="#picar">Para Picar</a></li>
         <li><a href="#pizzas">Nuestras Pizzas</a></li>
+        <li><a href="#porciones">Porciones</a></li>
+        <li><a href="#extras">Extras</a></li>
       </ul>
       <div class="cs-sep" role="separator"></div>
       <p class="cs-t">Otros locales</p>
@@ -48,70 +56,194 @@
         <li><a href="carta-muelle.html" class="otros">Muelle 40</a></li>
         <li><a href="carta-barra.html" class="otros">Barra de Cócteles</a></li>
         <li><a href="carta-casavieja.html" class="otros">Casa Vieja</a></li>
-        <li><a href="carta-heladeria.html" class="otros">Heladería</a></li>
       </ul>
     </aside>
 
     <main class="cm">
 
-      <section class="sec" id="picar">
-        <h2 class="sec-t">Para Picar</h2>
-        <div class="sec-bar"></div>
-        <div class="items g2">
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Aros Gouda</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Bits de Jalapeño</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Meteoritos</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Nachos de Queso</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Nachos de Guacamole</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Tiras de Pollo Cajún</span></div>
-          <div class="item sim"><div class="i-dot" aria-hidden="true"></div><span class="i-n">Nuggets</span></div>
-        </div>
-      </section>
-
+      <!-- PIZZAS -->
       <section class="sec" id="pizzas">
         <h2 class="sec-t">Nuestras Pizzas</h2>
         <div class="sec-bar"></div>
-        <div class="items">
-          <div class="item">
-            <div class="i-row"><span class="i-n">Margarita</span><span class="i-p">8,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella y orégano</div>
+        <div class="items g2">
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Atún</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Di Mamma</span><span class="i-p">8,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella, bacon y champiñón</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Jamón</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Pepperoni</span><span class="i-p">8,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella y pepperoni</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Carne</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Atunera</span><span class="i-p">8,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella, atún, bacon y cebolla</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Anchoas</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Procciuto</span><span class="i-p">8,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella y jamón york</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Punto</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Súper-Nápoli</span><span class="i-p">10,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella, salami, aceitunas y anchoa de Santoña</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Especial</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">La Manchega</span><span class="i-p">10,00 €</span></div>
-            <div class="i-d">Tomate, mozzarella, jamón ibérico y queso manchego</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Bacon</span>
+              <span class="i-p">9,00 €</span>
+            </div>
           </div>
-          <div class="item">
-            <div class="i-row"><span class="i-n">Mortadelicia</span><span class="i-p">10,00 €</span></div>
-            <div class="i-d">Mozzarella, mortadela, burrata, pistachos tostados, cebolla caramelizada y salsa de miel-mostaza</div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Roquefort</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Vegetal</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Salami</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Pepperoni</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Barbacoa</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Cuatro quesos</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Chistorra</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Pollo</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Hawaiana</span>
+              <span class="i-p">9,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Salmón</span>
+              <span class="i-p">11,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Gambas</span>
+              <span class="i-p">11,00 €</span>
+            </div>
+          </div>
+          <div class="item sim">
+            <div class="i-dot" aria-hidden="true"></div>
+            <div class="i-row">
+              <span class="i-n">Calzone</span>
+              <span class="i-p">11,00 €</span>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- PORCIONES -->
+      <section class="sec" id="porciones">
+        <h2 class="sec-t">Porciones</h2>
+        <div class="sec-bar"></div>
+        <div class="items">
+          <div class="item">
+            <div class="i-row"><span class="i-n">Porciones variadas</span><span class="i-p">2,50 €</span></div>
+            <div class="i-d">Precio por porción</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXTRAS -->
+      <section class="sec" id="extras">
+        <h2 class="sec-t">Extras</h2>
+        <div class="sec-bar"></div>
+        <div class="items">
+          <div class="item">
+            <div class="i-row"><span class="i-n">Extra de queso</span><span class="i-p">+1,50 €</span></div>
+          </div>
+          <div class="item">
+            <div class="i-row"><span class="i-n">Extra por ingrediente</span><span class="i-p">+1,00 €</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="carta-legal" aria-label="Alérgenos y precios">
+        <p><strong data-ctr="allergenQ">¿Alergias o intolerancias?</strong> <span data-ctr="allergenA">Pregunta a nuestro personal antes de pedir: tenemos a tu disposición la información sobre los alérgenos presentes en cada producto.</span></p>
+        <p data-ctr="vat">Precios en euros, IVA incluido.</p>
+      </aside>
 
     </main>
   </div>
 
   <footer class="cf">
     <a href="index.html#locales">← Volver a 40 Pies</a>
+    <nav class="legal-links" aria-label="Información legal">
+      <a href="aviso-legal.html" data-ctr="legalNotice">Aviso legal</a>
+      <a href="politica-privacidad.html" data-ctr="privacy">Privacidad</a>
+      <a href="politica-cookies.html" data-ctr="cookies">Cookies</a>
+      <button type="button" data-cookie-settings data-ctr="cookieSettings">Configurar cookies</button>
+    </nav>
   </footer>
 
   <script src="assets/js/i18n/en.js"></script>

@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0C0C0C">
   <title>Carta · Muelle 40 | 40 Pies</title>
+  <meta name="description" content="Carta de Muelle 40 en 40 Pies (Cox, Alicante): tapas, ensaladas, poke bowls, brioches, sándwiches y bocadillos.">
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/carta-base.css">
+  <link rel="stylesheet" href="assets/css/comun.css">
+  <script src="assets/js/cookies.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -19,8 +26,7 @@
       <span class="ch-back-lbl">Volver</span>
     </a>
     <div class="ch-title">
-      <img src="assets/logo40pies%20blanco.png" class="ch-logo" alt="40 Pies"
-           onerror="this.src='assets/logo40pies.png';this.style.filter='brightness(0) invert(1)'">
+      <img src="assets/logo40pies%20blanco.png" class="ch-logo" alt="40 Pies" data-fallback-src="assets/logo40pies.png">
       <div class="ch-info">
         <span class="ch-local">Muelle 40</span>
         <span class="ch-sub">40 Pies · Cox, Alicante</span>
@@ -58,11 +64,10 @@
       <div class="cs-sep" role="separator"></div>
       <p class="cs-t">Otros locales</p>
       <ul class="cs-nav">
-        <li><a href="carta-pizzeria.html" class="otros">Pizzeria Di Patrick</a></li>
+        <li><a href="carta-pizzeria.html" class="otros">Pizza Punto</a></li>
         <li><a href="carta-srab.html" class="otros">Sra.B Lab</a></li>
         <li><a href="carta-barra.html" class="otros">Barra de Cócteles</a></li>
         <li><a href="carta-casavieja.html" class="otros">Casa Vieja</a></li>
-        <li><a href="carta-heladeria.html" class="otros">Heladería</a></li>
       </ul>
     </aside>
 
@@ -279,11 +284,22 @@
         </div>
       </section>
 
+      <aside class="carta-legal" aria-label="Alérgenos y precios">
+        <p><strong data-ctr="allergenQ">¿Alergias o intolerancias?</strong> <span data-ctr="allergenA">Pregunta a nuestro personal antes de pedir: tenemos a tu disposición la información sobre los alérgenos presentes en cada producto.</span></p>
+        <p data-ctr="vat">Precios en euros, IVA incluido.</p>
+      </aside>
+
     </main>
   </div>
 
   <footer class="cf">
     <a href="index.html#locales">← Volver a 40 Pies</a>
+    <nav class="legal-links" aria-label="Información legal">
+      <a href="aviso-legal.html" data-ctr="legalNotice">Aviso legal</a>
+      <a href="politica-privacidad.html" data-ctr="privacy">Privacidad</a>
+      <a href="politica-cookies.html" data-ctr="cookies">Cookies</a>
+      <button type="button" data-cookie-settings data-ctr="cookieSettings">Configurar cookies</button>
+    </nav>
   </footer>
 
   <script src="assets/js/i18n/en.js"></script>
