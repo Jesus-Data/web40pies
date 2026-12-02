@@ -1,0 +1,87 @@
+/* =====================================================================
+   40 PIES · Carta digital para el QR (menu_PonerQR_.html)
+   ===================================================================== */
+
+:root {
+  --pr:#6B0D0D; --am:#FF8C00; --al:#FFB347;
+  --d:#0C0C0C; --d2:#131313; --d3:#1C1C1C;
+  --t:#F0F0F0; --m:#888; --br:rgba(255,255,255,0.07);
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body { background: var(--d); color: var(--t); font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+/* CABECERA */
+.hd {
+  position: sticky; top: 0; z-index: 10;
+  padding: 18px 20px 14px;
+  background: rgba(10,10,10,0.97);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--br);
+  text-align: center;
+}
+.hd-logo { height: 32px; margin-bottom: 6px; }
+.hd-sub { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--m); }
+
+/* INTRO */
+.intro { padding: 28px 20px 20px; text-align: center; }
+.intro-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 2px; color: var(--t); line-height: 1; margin-bottom: 8px; }
+.intro-sub { font-size: 13px; color: var(--m); line-height: 1.6; }
+
+/* LISTA DE LOCALES */
+.locales { padding: 0 16px 32px; display: flex; flex-direction: column; gap: 12px; }
+
+/* TARJETA DE CARTA */
+.card {
+  position: relative; display: block;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--br);
+  text-decoration: none;
+  transition: border-color .2s, transform .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:active { transform: scale(0.98); }
+.card:hover { border-color: rgba(255,140,0,.3); }
+.card-img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.card-grad {
+  position: absolute; top: 0; left: 0; right: 0; height: 160px;
+  background: linear-gradient(180deg, rgba(12,12,12,0.1) 0%, rgba(12,12,12,0.6) 60%, rgba(12,12,12,0.92) 100%);
+}
+.card-over {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 14px 18px 16px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+}
+.card-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--t); line-height: 1; }
+.card-desc { font-size: 12px; color: rgba(240,240,240,.65); margin-top: 3px; line-height: 1.4; }
+.card-arrow {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: rgba(255,140,0,.15); border: 1px solid rgba(255,140,0,.3); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: var(--am);
+}
+.card-arrow svg { width: 16px; height: 16px; }
+
+/* Reserva si falta la foto */
+.card-ph { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+.g-pizza  { background: linear-gradient(135deg,#1f0800,#3d1200); }
+.g-burger { background: linear-gradient(135deg,#1a0f00,#362000); }
+.g-bar    { background: linear-gradient(135deg,#0f0a00,#2a1e00); }
+.g-tea    { background: linear-gradient(135deg,#00100a,#001e14); }
+.g-cock   { background: linear-gradient(135deg,#000e1a,#001530); }
+
+/* PIE */
+.ft { text-align: center; padding: 20px 20px 36px; border-top: 1px solid var(--br); }
+.ft p { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--m); }
+.ft-bar {
+  height: 2px; width: 48px; margin: 10px auto 12px;
+  background: linear-gradient(90deg, var(--pr), var(--am));
+  box-shadow: 0 0 8px rgba(255,140,0,.3);
+}
+.ft .ft-allergen {
+  margin: 0 auto 14px; max-width: 420px;
+  font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.6;
+  letter-spacing: 0; text-transform: none; color: var(--m);
+}
+.ft-allergen strong { color: var(--t); font-weight: 500; }
+
+:focus-visible { outline: 2px solid var(--am); outline-offset: 3px; border-radius: 14px; }

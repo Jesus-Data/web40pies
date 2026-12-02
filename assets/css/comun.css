@@ -1,0 +1,130 @@
+/* =====================================================================
+   40 PIES · Componentes comunes a todas las páginas
+   (aviso de cookies, enlaces legales del pie y avisos de las cartas).
+   No depende de ninguna otra hoja de estilos: convive con
+   assets/css/carta-base.css y con los estilos de cada página.
+   ===================================================================== */
+
+[hidden] { display: none !important; }
+
+/* Logo alternativo (si falta el logo blanco se usa el normal invertido) */
+img.is-fallback { filter: brightness(0) invert(1); }
+
+/* Sustituye a los antiguos style="flex:1" de la carta de Casa Vieja */
+.item.sim > .i-row { flex: 1; }
+
+/* ── ENLACES LEGALES DEL PIE ── */
+.legal-links {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 6px 18px; margin-top: 18px;
+}
+.legal-links a,
+.legal-links button {
+  background: none; border: 0; padding: 2px 0; cursor: pointer;
+  color: #888; text-decoration: none;
+  font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none;
+  transition: color .2s;
+}
+.legal-links a:hover,
+.legal-links button:hover { color: #FF8C00; }
+
+/* ── AVISO DE ALÉRGENOS / IVA / ALCOHOL EN LAS CARTAS ── */
+.carta-legal {
+  width: 100%; max-width: 760px; margin-top: 4px;
+  padding: 14px 18px; border: 1px solid rgba(255,255,255,.07); border-radius: 8px;
+  background: rgba(255,255,255,.02);
+  font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.6; color: #888;
+}
+.carta-legal p + p { margin-top: 6px; }
+.carta-legal strong { color: #F0F0F0; font-weight: 500; }
+
+/* =====================================================================
+   AVISO Y PANEL DE COOKIES
+   Aceptar y Rechazar tienen el mismo tamaño, color y posición (criterio AEPD).
+   ===================================================================== */
+.cc-banner, .cc-overlay {
+  --cc-amber: #FF8C00; --cc-amber-l: #FFB347; --cc-glow: rgba(255,140,0,.45);
+  --cc-text: #F0F0F0; --cc-soft: #c4c4c4; --cc-bg: #151515; --cc-card: #1C1C1C;
+  --cc-border: rgba(255,255,255,.07);
+  font-family: 'Inter', sans-serif; text-align: left; letter-spacing: 0; text-transform: none;
+}
+.cc-banner *, .cc-overlay * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cc-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10000;
+  max-width: 780px; margin: 0 auto;
+  background: var(--cc-bg); color: var(--cc-text);
+  border: 1px solid rgba(255,140,0,.28); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.65);
+  padding: 20px 22px;
+  animation: cc-in .35s ease;
+}
+@keyframes cc-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.cc-title {
+  font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 1.5px;
+  color: var(--cc-text); margin-bottom: 6px;
+}
+.cc-text { font-size: 13px; line-height: 1.6; color: var(--cc-soft); }
+.cc-text + .cc-text { margin-top: 6px; }
+.cc-text a { color: var(--cc-amber-l); }
+.cc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.cc-btn {
+  flex: 1 1 150px; min-height: 44px; padding: 10px 16px; border-radius: 6px; cursor: pointer;
+  font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+  border: 2px solid var(--cc-amber); background: var(--cc-amber); color: #0C0C0C;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.cc-btn:hover { box-shadow: 0 0 20px var(--cc-glow); }
+.cc-btn:focus-visible, .cc-text a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cc-btn-ghost { background: transparent; color: var(--cc-amber-l); border-color: rgba(255,140,0,.45); }
+.cc-btn-ghost:hover { background: rgba(255,140,0,.08); box-shadow: none; }
+
+.cc-overlay {
+  position: fixed; inset: 0; z-index: 10001;
+  background: rgba(0,0,0,.72);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.cc-modal {
+  width: 100%; max-width: 600px; max-height: calc(100vh - 32px); overflow-y: auto;
+  background: var(--cc-bg); border: 1px solid rgba(255,140,0,.28); border-radius: 12px;
+  padding: 24px; color: var(--cc-text);
+  box-shadow: 0 20px 60px rgba(0,0,0,.65);
+}
+.cc-modal .cc-title { font-size: 28px; }
+.cc-cat {
+  margin-top: 16px; padding: 14px 16px;
+  background: var(--cc-card); border: 1px solid var(--cc-border); border-radius: 8px;
+}
+.cc-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-cat-name { font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--cc-text); }
+.cc-cat-desc { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #b5b5b5; }
+.cc-always { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cc-amber-l); white-space: nowrap; }
+
+/* Interruptor accesible: casilla real (encima) con apariencia de switch */
+.cc-switch { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; cursor: pointer; }
+.cc-switch input { position: absolute; inset: 0; z-index: 1; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.cc-switch-track {
+  width: 46px; height: 26px; border-radius: 13px; background: #3a3a3a;
+  border: 1px solid rgba(255,255,255,.15); position: relative; transition: background .2s;
+}
+.cc-switch-track::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #ddd; transition: transform .2s;
+}
+.cc-switch input:checked + .cc-switch-track { background: var(--cc-amber); }
+.cc-switch input:checked + .cc-switch-track::after { transform: translateX(20px); background: #0C0C0C; }
+.cc-switch input:focus-visible + .cc-switch-track { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .cc-banner { left: 8px; right: 8px; bottom: 8px; padding: 14px 14px 12px; }
+  .cc-banner .cc-title { font-size: 20px; margin-bottom: 4px; }
+  .cc-banner .cc-text { font-size: 12px; line-height: 1.5; }
+  .cc-banner .cc-actions { flex-wrap: nowrap; gap: 6px; margin-top: 12px; }
+  .cc-banner .cc-btn { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 4px; font-size: 12px; letter-spacing: .5px; }
+  .cc-modal { padding: 18px; }
+  .cc-modal .cc-btn { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-banner { animation: none; }
+}
